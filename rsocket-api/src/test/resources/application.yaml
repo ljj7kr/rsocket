@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: rsocket-api
+  lifecycle:
+    timeout-per-shutdown-phase: 1m
+  reactor:
+    debug-agent:
+      enabled: true
+  rsocket:
+    server:
+      mapping-path: /rsocket
+      transport: websocket
+#      port: 8090
+server:
+  port: 8090
+  shutdown: graceful
+  forward-headers-strategy: framework
+  netty:
+    connection-timeout: 5s
+    idle-timeout: 20s
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.rsocket: TRACE
+    org.springframework.messaging.rsocket: DEBUG
+    io.rsocket: DEBUG

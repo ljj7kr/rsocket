@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" name="reactive-api-log4j2">
+
+    <Properties>
+        <Property name="APP_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSSXXX} %-5p traceId=%X{traceId} requestId=%X{requestId} %c{1.} - %m%notEmpty{%n%ex{full}}%n</Property>
+        <Property name="ACCESS_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSSXXX} %-5p remoteIp=%X{remoteIp} traceId=%X{traceId} requestId=%X{requestId} access - %m%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="APP_CONSOLE" target="SYSTEM_OUT">
+            <PatternLayout pattern="${APP_PATTERN}"/>
+        </Console>
+
+        <Console name="ACCESS_CONSOLE" target="SYSTEM_OUT">
+            <PatternLayout pattern="${ACCESS_PATTERN}"/>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="access" level="INFO" additivity="false">
+            <AppenderRef ref="ACCESS_CONSOLE"/>
+        </Logger>
+
+        <Logger name="io.github.ljj7kr" level="INFO" additivity="false">
+            <AppenderRef ref="APP_CONSOLE"/>
+        </Logger>
+
+        <Logger name="reactor.netty" level="WARN"/>
+        <Logger name="org.springframework" level="INFO"/>
+        <Logger name="org.springframework.r2dbc" level="INFO"/>
+        <Logger name="io.asyncer.r2dbc.mysql" level="INFO"/>
+
+        <Root level="INFO">
+            <AppenderRef ref="APP_CONSOLE"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
